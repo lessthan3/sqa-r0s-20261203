@@ -1,0 +1,18 @@
+tests/paywall/example.spec.ts is a stub, start from this example, replacing header with test description.
+
+Ask why not disable bot detection and skip the Patchright dependency. Will this bot blocking also block automated login via secrets manager?
+
+note secrets in the .env file would be in a secrets store in a real test
+
+New test for each entitlement type, end to end. Create each in admin, then:
+- One time purchase, user buys it.
+- Ticket, user buys it.
+- Rental, user buys it and is denied access after the rental expires. Can we set a short rental time or manipulate it from the back-end?
+- Membership - user buys it, cancels membership, membership expires or admin cancels it, and user tests access
+
+User accounts should persist entitlements purchased, add a test with one of each type purchased and check whatever list shows their products. Ask if combinations of products might not be listed correctly. This is a test of the product list view. 
+
+Product setup and test user purchases should be done once for each type as it's own test, with a background api fixture setup putting the products, admin and user in the same state for general use. More comprehensive combination tests and future edge case regression tests will need test data management.
+
+the gate for an anonymous user should consider if it's possible different entitlements would have a different user state of access for the gate, and need to be tested.
+For example if the user is set to gated regardless of the type of entitlement, one access test for the gate is sufficient.

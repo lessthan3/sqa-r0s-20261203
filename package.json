@@ -10,7 +10,7 @@
     "test:report": "patchright show-report reports/html",
     "test:setup": "patchright test --project=setup",
     "test:smoke": "patchright test tests/smoke",
-    "test:paywall": "patchright test tests/paywall --project=chromium-admin --workers=1",
+    "test:paywall": "patchright test tests/paywall --project=chromium-paywall --workers=1",
     "typecheck": "tsc --noEmit",
     "codegen": "patchright codegen --channel=chrome $BASE_URL"
   },

@@ -76,7 +76,7 @@ export default defineConfig({
       // 1. Setup — API login per role, dump storageState. Runs first; the
       // role-bound projects depend on it.
       name: 'setup',
-      testMatch: /.*\.setup\.ts$/,
+      testMatch: /tests\/setup\/.*\.setup\.ts$/,
       use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     },
     {
@@ -97,16 +97,40 @@ export default defineConfig({
       // openViewerPage from src/fixtures) — they do not move to another
       // project.
       name: 'chromium-admin',
-      testMatch: [
-        /tests\/paywall\/.*\.spec\.ts/,
-        /tests\/smoke\/admin\.spec\.ts/,
-      ],
+      testMatch: [/tests\/smoke\/admin\.spec\.ts/],
       use: {
         ...devices['Desktop Chrome'],
         channel: 'chrome',
         storageState: '.auth/admin.json',
       },
       dependencies: ['setup'],
+    },
+    {
+      // 3a. Paywall setup — the admin flow. Configures every entitlement
+      // type on the video under test and hands the run's catalog to the
+      // viewer specs. A separate project (not beforeAll) so the setup is a
+      // reported, traced test of its own and every spec file can depend on it.
+      name: 'paywall-setup',
+      testMatch: /tests\/paywall\/.*\.setup\.ts$/,
+      use: {
+        ...devices['Desktop Chrome'],
+        channel: 'chrome',
+        storageState: '.auth/admin.json',
+      },
+      dependencies: ['setup'],
+    },
+    {
+      // 3b. Paywall specs — one viewer purchase journey per entitlement
+      // type, each in its own spawned anonymous browser. Admin storageState
+      // stays on the worker context for any admin-side assertions.
+      name: 'chromium-paywall',
+      testMatch: /tests\/paywall\/.*\.spec\.ts$/,
+      use: {
+        ...devices['Desktop Chrome'],
+        channel: 'chrome',
+        storageState: '.auth/admin.json',
+      },
+      dependencies: ['paywall-setup'],
     },
     {
       // 4. Viewer — pre-authenticated as viewer via .auth/viewer.json.

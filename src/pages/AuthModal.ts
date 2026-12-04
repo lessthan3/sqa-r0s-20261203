@@ -163,6 +163,24 @@ export class AuthModal {
       .toBe(true);
   }
 
+  /**
+   * Create a new account in an ALREADY-OPEN modal (e.g. opened by a
+   * paywall's "Get Access", which has no top-bar trigger click). Email
+   * lookup → register view → submit; returns once the modal has closed.
+   */
+  async register(user: { email: string; password: string; username: string }): Promise<void> {
+    await this.waitForOpen();
+    await this.enterEmail(user.email);
+    await this.submitEmail();
+    await this.registerViewTitle.waitFor({ state: 'visible', timeout: 45_000 });
+    await this.registerConfirmEmailInput.fill(user.email);
+    await this.registerPasswordInput.fill(user.password);
+    await this.registerNameInput.fill(user.username);
+    await this.registerTermsCheckbox.check();
+    await this.registerSubmitButton.click();
+    await this.root.waitFor({ state: 'hidden', timeout: 45_000 });
+  }
+
   /** Wait for the modal root to be visible. */
   async waitForOpen(): Promise<void> {
     // Explicit budget rather than the 15s default actionTimeout: the auth
