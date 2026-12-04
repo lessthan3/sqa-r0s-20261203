@@ -32,6 +32,16 @@ export interface TestEnvironment {
    * resolveApiHost(). Set it only when a host breaks that mapping.
    */
   apiHost?: string;
+  /**
+   * The video page the paywall suite configures and buys from. Served at
+   * `<site root>/v/<id>`; resolve the URL with `paywallVideoUrl()`
+   * (src/utils/urls.ts) rather than hard-coding it in specs.
+   */
+  paywallVideo: {
+    id: string;
+    /** Video title as rendered in the checkout and receipt. */
+    title: string;
+  };
   accounts: {
     admin: RoleAccount;
     viewer: RoleAccount;
@@ -66,6 +76,8 @@ export const environments = {
     baseUrl: 'https://dev.web.maestro.io/barbara-paxico',
     siteId: '6018a870f23c26002e185161',
     siteSlug: 'barbara-paxico',
+    // Provided by the interviewer, 2026-12-03.
+    paywallVideo: { id: '6a036b749a999d97198446a9', title: 'androidpauses.mp4' },
     accounts: barbaraPaxicoAccounts,
   },
 } satisfies Record<string, TestEnvironment>;
